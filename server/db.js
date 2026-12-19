@@ -3,8 +3,11 @@ import { createClient } from '@libsql/client'
 // Where the data lives:
 //   • Turso (Vercel):  TURSO_DATABASE_URL = libsql://your-db.turso.io  + TURSO_AUTH_TOKEN
 //   • Local file:      DATABASE_URL = file:notes.db   (the default)
+// On Vercel without Turso, only /tmp is writable (temporary — data is lost on restart)
+const fallbackUrl = process.env.VERCEL ? 'file:/tmp/notes.db' : 'file:notes.db'
+
 const db = createClient({
-  url: process.env.TURSO_DATABASE_URL || process.env.DATABASE_URL || 'file:notes.db',
+  url: process.env.TURSO_DATABASE_URL || process.env.DATABASE_URL || fallbackUrl,
   authToken: process.env.TURSO_AUTH_TOKEN || process.env.DATABASE_AUTH_TOKEN
 })
 
