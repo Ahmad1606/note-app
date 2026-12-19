@@ -1,0 +1,67 @@
+:root {
+  --paper: #fffdf9;
+  --paper-2: #f6f3ee;
+  --ink: #1c1917;
+  --ink-2: #2e2a27;
+  --muted: #78716c;
+  --faint: #a8a29e;
+  --line: #e7e2da;
+  --accent: #e0592a;
+  --accent-hover: #c94b1f;
+  --accent-soft: #fbe6dc;
+  --danger: #dc2626;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.08);
+  --shadow-lg: 0 12px 40px rgba(28, 25, 23, 0.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1a18;
+    --paper-2: #151412;
+    --ink: #f5f1ea;
+    --ink-2: #e2ddd5;
+    --muted: #a39d96;
+    --faint: #6f6a64;
+    --line: #2d2a27;
+    --accent: #f07a4c;
+    --accent-hover: #f48f67;
+    --accent-soft: #3a2419;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.btn-primary, .btn-danger, .btn-ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; border-radius: 10px;
+  padding: 9px 16px; font-size: 14px; font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s, opacity 0.15s;
+}
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-primary:disabled { opacity: 0.4; cursor: default; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--paper-2); }
+
+.icon-btn {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 0; background: transparent; color: var(--muted);
+}
+.icon-btn:hover { background: var(--paper-2); color: var(--danger); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
